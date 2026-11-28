@@ -203,12 +203,28 @@ async def main() -> int:
         scenarios = load_scenarios()
         rows = []
         for sc in scenarios:
-            if args.local:
-                result, calls = await run_scenario_local(sc)
-            else:
-                result, calls = await run_scenario_http(args.base_url or "http://localhost:8002", sc)
+            result: dict = {}
+            calls: list = []
+            last_exc: Exception | None = None
+            for attempt in range(3):
+                try:
+                    if args.local:
+                        result, calls = await run_scenario_local(sc)
+                    else:
+                        result, calls = await run_scenario_http(args.base_url or "http://localhost:8002", sc)
+                    last_exc = None
+                    break
+                except Exception as exc:
+                    last_exc = exc
+                    if attempt < 2:
+                        await asyncio.sleep(10 * (attempt + 1))
+            if last_exc is not None:
+                result = {"answer": "", "mode": "error", "error": str(last_exc)[:300]}
+                calls = []
             row = score(sc, result.get("answer", ""), calls, merchant)
             row["mode"] = result.get("mode", "http")
+            if result.get("error"):
+                row["notes"].append(f"error: {result['error']}")
             rows.append(row)
             print(f"ran {sc['id']}: success={row['success']} budget_ok={row['budget_ok']} calls={row['tool_calls']}")
 
