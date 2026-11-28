@@ -89,11 +89,21 @@ FORCE_FALLBACK=1 python -m uvicorn backend.app.main:app --port 8002 &
 
 ### LLM configuration
 
-The backend uses Google ADK with Gemini when `GOOGLE_API_KEY` is set (server-side only;
-`SHOP_AGENT_MODEL` selects the model, default `gemini-3.8-flash`). Without a key — e.g. in CI
-or offline dev — it runs a deterministic fallback orchestrator (`FORCE_FALLBACK=1`) that calls
-the **same** MCP tool functions, so the budget guardrails, tracing, and evals all still execute.
-Set `ADK_DATABASE_URL=postgresql+asyncpg://...` to store ADK sessions on Neon/Supabase.
+The backend uses Google ADK when an LLM key is set (server-side only). Default backend is
+Gemini (`GOOGLE_API_KEY`, `SHOP_AGENT_MODEL` selects the model, default `gemini-3.8-flash`).
+**Mistral (or any LiteLLM provider) works too** — this is the Month 3 benchmark path:
+
+```bash
+export SHOP_AGENT_BACKEND=litellm
+export SHOP_AGENT_MODEL=mistral/mistral-large-latest   # any litellm model id
+export MISTRAL_API_KEY=...
+```
+
+(`SHOP_AGENT_BACKEND=litellm` is optional if the model id already has a provider prefix like
+`mistral/`.) Without any key — e.g. in CI or offline dev — it runs a deterministic fallback
+orchestrator (`FORCE_FALLBACK=1`) that calls the **same** MCP tool functions, so the budget
+guardrails, tracing, and evals all still execute. Set `ADK_DATABASE_URL=postgresql+asyncpg://...`
+to store ADK sessions on Neon/Supabase.
 
 ## Evals
 
