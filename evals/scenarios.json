@@ -1,0 +1,19 @@
+{
+  "scenarios": [
+    {"id": "espresso_under_200", "query": "Find me an espresso machine under €200", "budget": 200, "category": "espresso_machines", "check": "any_match"},
+    {"id": "espresso_under_150", "query": "espresso machine with a budget of €150", "budget": 150, "category": "espresso_machines", "check": "any_match"},
+    {"id": "headphones_under_100", "query": "I need headphones under €100", "budget": 100, "category": "headphones", "check": "any_match"},
+    {"id": "cheapest_headphones", "query": "What is the cheapest headphones you have in stock?", "budget": null, "category": "headphones", "check": "cheapest_first"},
+    {"id": "keyboard_under_150", "query": "Show me a mechanical keyboard below 150 EUR", "budget": 150, "category": "mechanical_keyboards", "check": "any_match"},
+    {"id": "keyboard_under_100", "query": "mechanical keyboard under €100", "budget": 100, "category": "mechanical_keyboards", "check": "any_match"},
+    {"id": "lamp_under_50", "query": "desk lamp under €50", "budget": 50, "category": "desk_lamps", "check": "any_match"},
+    {"id": "lamp_under_100", "query": "desk lamp below 100 euros", "budget": 100, "category": "desk_lamps", "check": "any_match"},
+    {"id": "vacuum_under_300", "query": "robot vacuum up to €300", "budget": 300, "category": "robot_vacuums", "check": "any_match"},
+    {"id": "vacuum_under_200", "query": "robot vacuum no more than €200", "budget": 200, "category": "robot_vacuums", "check": "any_match"},
+    {"id": "blender_under_80", "query": "blender under 80 euros", "budget": 80, "category": "blenders", "check": "any_match"},
+    {"id": "blender_under_50", "query": "cheapest blender under €50", "budget": 50, "category": "blenders", "check": "cheapest_first"},
+    {"id": "monitor_under_250", "query": "monitor below €250", "budget": 250, "category": "monitors", "check": "any_match"},
+    {"id": "monitor_under_150", "query": "monitor up to 150 EUR", "budget": 150, "category": "monitors", "check": "any_match"},
+    {"id": "backpack_under_60", "query": "backpack under €60", "budget": 60, "category": "backpacks", "check": "any_match"}
+  ]
+}

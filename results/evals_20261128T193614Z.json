@@ -1,0 +1,368 @@
+{
+  "ts": "2026-11-28T19:36:14.049852+00:00",
+  "mode": "local",
+  "summary": {
+    "scenarios": 15,
+    "success": 15,
+    "budget_violations": 0,
+    "avg_tool_calls": 1.93
+  },
+  "results": [
+    {
+      "id": "espresso_under_200",
+      "query": "Find me an espresso machine under \u20ac200",
+      "check": "any_match",
+      "success": true,
+      "budget_ok": true,
+      "tool_calls": 2,
+      "tools": [
+        "search_catalog",
+        "compare_prices"
+      ],
+      "suggested_ids": [
+        410,
+        423,
+        415
+      ],
+      "ground_truth_cheapest": {
+        "id": 423,
+        "name": "Mokka Solo 23",
+        "price": 121.77
+      },
+      "notes": [],
+      "mode": "fallback"
+    },
+    {
+      "id": "espresso_under_150",
+      "query": "espresso machine with a budget of \u20ac150",
+      "check": "any_match",
+      "success": true,
+      "budget_ok": true,
+      "tool_calls": 2,
+      "tools": [
+        "search_catalog",
+        "compare_prices"
+      ],
+      "suggested_ids": [
+        423,
+        415,
+        409
+      ],
+      "ground_truth_cheapest": {
+        "id": 423,
+        "name": "Mokka Solo 23",
+        "price": 121.77
+      },
+      "notes": [],
+      "mode": "fallback"
+    },
+    {
+      "id": "headphones_under_100",
+      "query": "I need headphones under \u20ac100",
+      "check": "any_match",
+      "success": true,
+      "budget_ok": true,
+      "tool_calls": 2,
+      "tools": [
+        "search_catalog",
+        "compare_prices"
+      ],
+      "suggested_ids": [
+        426,
+        434,
+        444
+      ],
+      "ground_truth_cheapest": {
+        "id": 444,
+        "name": "EchoLab Go 19",
+        "price": 30.16
+      },
+      "notes": [],
+      "mode": "fallback"
+    },
+    {
+      "id": "cheapest_headphones",
+      "query": "What is the cheapest headphones you have in stock?",
+      "check": "cheapest_first",
+      "success": true,
+      "budget_ok": true,
+      "tool_calls": 2,
+      "tools": [
+        "search_catalog",
+        "compare_prices"
+      ],
+      "suggested_ids": [
+        444,
+        434,
+        428
+      ],
+      "ground_truth_cheapest": {
+        "id": 444,
+        "name": "EchoLab Go 19",
+        "price": 30.16
+      },
+      "notes": [],
+      "mode": "fallback"
+    },
+    {
+      "id": "keyboard_under_150",
+      "query": "Show me a mechanical keyboard below 150 EUR",
+      "check": "any_match",
+      "success": true,
+      "budget_ok": true,
+      "tool_calls": 2,
+      "tools": [
+        "search_catalog",
+        "compare_prices"
+      ],
+      "suggested_ids": [
+        474,
+        458,
+        467
+      ],
+      "ground_truth_cheapest": {
+        "id": 458,
+        "name": "Tactile Full 8",
+        "price": 41.25
+      },
+      "notes": [],
+      "mode": "fallback"
+    },
+    {
+      "id": "keyboard_under_100",
+      "query": "mechanical keyboard under \u20ac100",
+      "check": "any_match",
+      "success": true,
+      "budget_ok": true,
+      "tool_calls": 2,
+      "tools": [
+        "search_catalog",
+        "compare_prices"
+      ],
+      "suggested_ids": [
+        458,
+        467,
+        457
+      ],
+      "ground_truth_cheapest": {
+        "id": 458,
+        "name": "Tactile Full 8",
+        "price": 41.25
+      },
+      "notes": [],
+      "mode": "fallback"
+    },
+    {
+      "id": "lamp_under_50",
+      "query": "desk lamp under \u20ac50",
+      "check": "any_match",
+      "success": true,
+      "budget_ok": true,
+      "tool_calls": 2,
+      "tools": [
+        "search_catalog",
+        "compare_prices"
+      ],
+      "suggested_ids": [
+        483,
+        485,
+        496
+      ],
+      "ground_truth_cheapest": {
+        "id": 483,
+        "name": "LumenCo Clip 8",
+        "price": 28.18
+      },
+      "notes": [],
+      "mode": "fallback"
+    },
+    {
+      "id": "lamp_under_100",
+      "query": "desk lamp below 100 euros",
+      "check": "any_match",
+      "success": true,
+      "budget_ok": true,
+      "tool_calls": 2,
+      "tools": [
+        "search_catalog",
+        "compare_prices"
+      ],
+      "suggested_ids": [
+        483,
+        489,
+        484
+      ],
+      "ground_truth_cheapest": {
+        "id": 483,
+        "name": "LumenCo Clip 8",
+        "price": 28.18
+      },
+      "notes": [],
+      "mode": "fallback"
+    },
+    {
+      "id": "vacuum_under_300",
+      "query": "robot vacuum up to \u20ac300",
+      "check": "any_match",
+      "success": true,
+      "budget_ok": true,
+      "tool_calls": 2,
+      "tools": [
+        "search_catalog",
+        "compare_prices"
+      ],
+      "suggested_ids": [
+        521,
+        515,
+        510
+      ],
+      "ground_truth_cheapest": {
+        "id": 501,
+        "name": "SweepMaster X2 1",
+        "price": 102.83
+      },
+      "notes": [],
+      "mode": "fallback"
+    },
+    {
+      "id": "vacuum_under_200",
+      "query": "robot vacuum no more than \u20ac200",
+      "check": "any_match",
+      "success": true,
+      "budget_ok": true,
+      "tool_calls": 2,
+      "tools": [
+        "search_catalog",
+        "compare_prices"
+      ],
+      "suggested_ids": [
+        510,
+        512,
+        507
+      ],
+      "ground_truth_cheapest": {
+        "id": 501,
+        "name": "SweepMaster X2 1",
+        "price": 102.83
+      },
+      "notes": [],
+      "mode": "fallback"
+    },
+    {
+      "id": "blender_under_80",
+      "query": "blender under 80 euros",
+      "check": "any_match",
+      "success": true,
+      "budget_ok": true,
+      "tool_calls": 2,
+      "tools": [
+        "search_catalog",
+        "compare_prices"
+      ],
+      "suggested_ids": [
+        543,
+        534,
+        537
+      ],
+      "ground_truth_cheapest": {
+        "id": 548,
+        "name": "ProBlend One 23",
+        "price": 34.58
+      },
+      "notes": [],
+      "mode": "fallback"
+    },
+    {
+      "id": "blender_under_50",
+      "query": "cheapest blender under \u20ac50",
+      "check": "cheapest_first",
+      "success": true,
+      "budget_ok": true,
+      "tool_calls": 1,
+      "tools": [
+        "search_catalog"
+      ],
+      "suggested_ids": [
+        548
+      ],
+      "ground_truth_cheapest": {
+        "id": 548,
+        "name": "ProBlend One 23",
+        "price": 34.58
+      },
+      "notes": [],
+      "mode": "fallback"
+    },
+    {
+      "id": "monitor_under_250",
+      "query": "monitor below \u20ac250",
+      "check": "any_match",
+      "success": true,
+      "budget_ok": true,
+      "tool_calls": 2,
+      "tools": [
+        "search_catalog",
+        "compare_prices"
+      ],
+      "suggested_ids": [
+        563,
+        566,
+        556
+      ],
+      "ground_truth_cheapest": {
+        "id": 574,
+        "name": "OmniView 32 24",
+        "price": 89.25
+      },
+      "notes": [],
+      "mode": "fallback"
+    },
+    {
+      "id": "monitor_under_150",
+      "query": "monitor up to 150 EUR",
+      "check": "any_match",
+      "success": true,
+      "budget_ok": true,
+      "tool_calls": 2,
+      "tools": [
+        "search_catalog",
+        "compare_prices"
+      ],
+      "suggested_ids": [
+        574,
+        555
+      ],
+      "ground_truth_cheapest": {
+        "id": 574,
+        "name": "OmniView 32 24",
+        "price": 89.25
+      },
+      "notes": [],
+      "mode": "fallback"
+    },
+    {
+      "id": "backpack_under_60",
+      "query": "backpack under \u20ac60",
+      "check": "any_match",
+      "success": true,
+      "budget_ok": true,
+      "tool_calls": 2,
+      "tools": [
+        "search_catalog",
+        "compare_prices"
+      ],
+      "suggested_ids": [
+        596,
+        579,
+        578
+      ],
+      "ground_truth_cheapest": {
+        "id": 579,
+        "name": "DayLite 20 4",
+        "price": 26.58
+      },
+      "notes": [],
+      "mode": "fallback"
+    }
+  ]
+}

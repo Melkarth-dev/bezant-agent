@@ -1,0 +1,59 @@
+services:
+  merchant:
+    build: ./merchant
+    ports:
+      - "8000:8000"
+    volumes:
+      - merchant-data:/srv/merchant/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  mcp:
+    build: ./mcp_server
+    environment:
+      MERCHANT_URL: http://merchant:8000
+      MCP_HOST: 0.0.0.0
+      MCP_PORT: "8001"
+    ports:
+      - "8001:8001"
+    depends_on:
+      merchant:
+        condition: service_healthy
+
+  backend:
+    build: ./backend
+    environment:
+      MERCHANT_URL: http://merchant:8000
+      MERCHANT_MCP_URL: http://mcp:8001/mcp
+      TRACE_DB_PATH: /data/tool_calls.db
+      ADK_DATABASE_URL: sqlite+aiosqlite:////data/sessions.db
+      # GOOGLE_API_KEY is injected from the environment / a secret manager; without it
+      # the backend runs the deterministic fallback orchestrator (offline dev mode).
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+      SHOP_AGENT_MODEL: ${SHOP_AGENT_MODEL:-gemini-2.0-flash}
+    ports:
+      - "8002:8002"
+    volumes:
+      - backend-data:/data
+    depends_on:
+      - merchant
+      - mcp
+
+  adk-web:
+    profiles: ["dev-ui"]
+    build: ./agent
+    environment:
+      MERCHANT_MCP_URL: http://mcp:8001/mcp
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+      SHOP_AGENT_MODEL: ${SHOP_AGENT_MODEL:-gemini-2.0-flash}
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mcp
+
+volumes:
+  merchant-data:
+  backend-data:

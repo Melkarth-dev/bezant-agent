@@ -1,0 +1,5 @@
+-r merchant/requirements.txt
+-r mcp_server/requirements.txt
+-r backend/requirements.txt
+pytest>=8
+httpx>=0.27
