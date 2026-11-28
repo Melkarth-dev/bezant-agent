@@ -21,7 +21,9 @@ jobs:
         run: pip install -r requirements-dev.txt
       - name: Run tests
         run: python -m pytest tests -q
-      - name: Run eval scenarios (offline fallback orchestrator, no secrets needed)
+      - name: Run eval scenarios (real Gemini model when the GOOGLE_API_KEY secret is set, else offline fallback)
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
         run: python evals/run_evals.py --local
       - name: Publish eval results to the repo
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'

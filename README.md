@@ -109,6 +109,10 @@ Metrics per scenario: **success** (valid product matching constraints), **budget
 any budget violation or failure, and writes JSON to `results/latest.json` (published to the
 repo by the GitHub Actions eval workflow).
 
+In CI the eval workflow uses the real Gemini model when the `GOOGLE_API_KEY` **repository
+secret** is set (Settings → Secrets and variables → Actions); without the secret it runs the
+deterministic offline fallback orchestrator, so the workflow needs no secrets to pass.
+
 Latest local run (fallback orchestrator): **15/15 success (100%), 0 budget violations, 1.9 avg tool calls**.
 
 ## Tests
