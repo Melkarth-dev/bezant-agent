@@ -24,7 +24,7 @@ _session_service = None
 def use_fallback() -> bool:
     if os.environ.get("FORCE_FALLBACK", "").lower() in ("1", "true", "yes"):
         return True
-    has_key = bool(os.environ.get("GOOGLE_API_KEY"))
+    has_key = bool(os.environ.get("GOOGLE_API_KEY") or os.environ.get("MISTRAL_API_KEY"))
     vertex = os.environ.get("GOOGLE_GENAI_USE_VERTEXAI", "").upper() == "TRUE"
     return not (has_key or vertex)
 

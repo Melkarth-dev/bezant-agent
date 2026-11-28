@@ -44,10 +44,7 @@ class Merchant:
         return items[0] if items else None
 
 
-async def run_scenario_local(sc: dict, merchant_url: str, trace_db: str) -> tuple[dict, list]:
-    os.environ["MERCHANT_URL"] = merchant_url
-    os.environ["FORCE_FALLBACK"] = "1"
-    os.environ["TRACE_DB_PATH"] = trace_db
+async def run_scenario_local(sc: dict) -> tuple[dict, list]:
     from backend.app import orchestrator, tracing
 
     sid = f"eval-{sc['id']}-{uuid.uuid4().hex[:8]}"
@@ -147,18 +144,30 @@ async def main() -> int:
     args = parser.parse_args()
 
     merchant_proc = None
+    mcp_proc = None
     merchant_url = args.merchant_url
     trace_db = "/tmp/shop_agent_eval_tool_calls.db"
     if args.local:
         merchant_url = "http://127.0.0.1:8899"
+        mcp_url = "http://127.0.0.1:8001/mcp"
         db_path = "/tmp/shop_agent_eval_merchant.db"
         from merchant.app.seed import seed
 
         seed(db_path=db_path, force=True)
+        os.environ["MERCHANT_URL"] = merchant_url
+        os.environ["MERCHANT_MCP_URL"] = mcp_url
+        os.environ["TRACE_DB_PATH"] = trace_db
+        os.environ.pop("FORCE_FALLBACK", None)
         merchant_proc = subprocess.Popen(
             [sys.executable, "-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8899"],
             cwd=REPO_ROOT / "merchant",
             env={**os.environ, "SHOP_DB_PATH": db_path},
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        mcp_proc = subprocess.Popen(
+            [sys.executable, "-m", "mcp_server.server"],
+            env={**os.environ, "MERCHANT_URL": merchant_url, "MCP_HOST": "127.0.0.1", "MCP_PORT": "8001"},
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
         )
@@ -171,18 +180,51 @@ async def main() -> int:
         else:
             print("merchant failed to start", file=sys.stderr)
             return 2
+        mcp_up = False
+        for _ in range(40):
+            try:
+                r = httpx.post(
+                    mcp_url,
+                    json={"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-03-26", "capabilities": {}, "clientInfo": {"name": "eval", "version": "0"}}},
+                    headers={"Accept": "application/json, text/event-stream"},
+                    timeout=2,
+                )
+                if r.status_code in (200, 202):
+                    mcp_up = True
+                    break
+            except Exception:
+                time.sleep(0.5)
+        if not mcp_up:
+            print("mcp server failed to start", file=sys.stderr)
+            return 2
 
     try:
         merchant = Merchant(merchant_url)
         scenarios = load_scenarios()
         rows = []
         for sc in scenarios:
-            if args.local:
-                result, calls = await run_scenario_local(sc, merchant_url, trace_db)
-            else:
-                result, calls = await run_scenario_http(args.base_url or "http://localhost:8002", sc)
+            result: dict = {}
+            calls: list = []
+            last_exc: Exception | None = None
+            for attempt in range(3):
+                try:
+                    if args.local:
+                        result, calls = await run_scenario_local(sc)
+                    else:
+                        result, calls = await run_scenario_http(args.base_url or "http://localhost:8002", sc)
+                    last_exc = None
+                    break
+                except Exception as exc:
+                    last_exc = exc
+                    if attempt < 2:
+                        await asyncio.sleep(10 * (attempt + 1))
+            if last_exc is not None:
+                result = {"answer": "", "mode": "error", "error": str(last_exc)[:300]}
+                calls = []
             row = score(sc, result.get("answer", ""), calls, merchant)
             row["mode"] = result.get("mode", "http")
+            if result.get("error"):
+                row["notes"].append(f"error: {result['error']}")
             rows.append(row)
             print(f"ran {sc['id']}: success={row['success']} budget_ok={row['budget_ok']} calls={row['tool_calls']}")
 
@@ -213,6 +255,8 @@ async def main() -> int:
     finally:
         if merchant_proc:
             merchant_proc.terminate()
+        if mcp_proc:
+            mcp_proc.terminate()
 
 
 if __name__ == "__main__":

@@ -3,6 +3,16 @@ import os
 from google.adk.agents import LlmAgent
 from google.adk.tools.mcp_tool import McpToolset, StreamableHTTPConnectionParams
 
+
+def build_model():
+    backend = os.environ.get("SHOP_AGENT_BACKEND", "auto").lower()
+    model = os.environ.get("SHOP_AGENT_MODEL", "gemini-3.8-flash")
+    if backend == "litellm" or model.startswith(("mistral/", "openai/", "anthropic/")):
+        from google.adk.models.lite_llm import LiteLlm
+
+        return LiteLlm(model=model)
+    return model
+
 MCP_URL = os.environ.get("MERCHANT_MCP_URL", "http://localhost:8001/mcp")
 
 merchant_toolset = McpToolset(
@@ -32,7 +42,7 @@ Answer format:
 
 root_agent = LlmAgent(
     name="shopping_orchestrator",
-    model=os.environ.get("SHOP_AGENT_MODEL", "gemini-2.0-flash"),
+    model=build_model(),
     instruction=INSTRUCTION,
     tools=[merchant_toolset],
 )
