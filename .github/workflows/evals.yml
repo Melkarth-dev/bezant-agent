@@ -24,6 +24,7 @@ jobs:
       - name: Run eval scenarios (offline fallback orchestrator, no secrets needed)
         run: python evals/run_evals.py --local
       - name: Publish eval results to the repo
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
