@@ -1,5 +1,7 @@
 # Shop-agent: Agentic Commerce Sandbox
 
+**Bezant** — *the gold standard for agentic commerce.* An agentic commerce sandbox: Google ADK, MCP, UCP, and AP2
+
 A public demo of **agentic commerce**: a user describes what they want to buy in natural
 language, a multi-agent system searches a **mock merchant's** catalog via MCP tools, weighs
 prices/reviews, and returns ranked, budget-compliant product suggestions — with a full
