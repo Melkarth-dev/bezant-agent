@@ -33,7 +33,7 @@ services:
       # GOOGLE_API_KEY is injected from the environment / a secret manager; without it
       # the backend runs the deterministic fallback orchestrator (offline dev mode).
       GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
-      SHOP_AGENT_MODEL: ${SHOP_AGENT_MODEL:-gemini-2.0-flash}
+      SHOP_AGENT_MODEL: ${SHOP_AGENT_MODEL:-gemini-3.8-flash}
     ports:
       - "8002:8002"
     volumes:
@@ -48,7 +48,7 @@ services:
     environment:
       MERCHANT_MCP_URL: http://mcp:8001/mcp
       GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
-      SHOP_AGENT_MODEL: ${SHOP_AGENT_MODEL:-gemini-2.0-flash}
+      SHOP_AGENT_MODEL: ${SHOP_AGENT_MODEL:-gemini-3.8-flash}
     ports:
       - "8080:8080"
     depends_on:

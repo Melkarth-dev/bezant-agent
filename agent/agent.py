@@ -32,7 +32,7 @@ Answer format:
 
 root_agent = LlmAgent(
     name="shopping_orchestrator",
-    model=os.environ.get("SHOP_AGENT_MODEL", "gemini-2.0-flash"),
+    model=os.environ.get("SHOP_AGENT_MODEL", "gemini-3.8-flash"),
     instruction=INSTRUCTION,
     tools=[merchant_toolset],
 )
