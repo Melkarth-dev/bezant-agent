@@ -1,11 +1,11 @@
 {
-  "ts": "2026-11-28T20:42:47.161991+00:00",
+  "ts": "2026-12-18T21:51:39.501251+00:00",
   "mode": "local",
   "summary": {
     "scenarios": 15,
     "success": 15,
     "budget_violations": 0,
-    "avg_tool_calls": 1.93
+    "avg_tool_calls": 5.33
   },
   "results": [
     {
@@ -14,15 +14,31 @@
       "check": "any_match",
       "success": true,
       "budget_ok": true,
-      "tool_calls": 2,
+      "tool_calls": 6,
       "tools": [
-        "search_catalog",
-        "compare_prices"
+        "merchant_search_catalog",
+        "merchant_get_product_details",
+        "merchant_get_product_details",
+        "merchant_get_product_details",
+        "merchant_get_product_details",
+        "merchant_compare_prices"
       ],
       "suggested_ids": [
         10,
         23,
-        15
+        15,
+        7,
+        3,
+        9,
+        10,
+        23,
+        15,
+        7,
+        3,
+        9,
+        23,
+        15,
+        10
       ],
       "ground_truth_cheapest": {
         "id": 23,
@@ -30,7 +46,7 @@
         "price": 121.77
       },
       "notes": [],
-      "mode": "fallback"
+      "mode": "adk"
     },
     {
       "id": "espresso_under_150",
@@ -38,15 +54,19 @@
       "check": "any_match",
       "success": true,
       "budget_ok": true,
-      "tool_calls": 2,
+      "tool_calls": 5,
       "tools": [
-        "search_catalog",
-        "compare_prices"
+        "merchant_search_catalog",
+        "merchant_get_product_details",
+        "merchant_get_product_details",
+        "merchant_get_product_details",
+        "merchant_compare_prices"
       ],
       "suggested_ids": [
         23,
         15,
-        9
+        9,
+        23
       ],
       "ground_truth_cheapest": {
         "id": 23,
@@ -54,7 +74,7 @@
         "price": 121.77
       },
       "notes": [],
-      "mode": "fallback"
+      "mode": "adk"
     },
     {
       "id": "headphones_under_100",
@@ -62,14 +82,50 @@
       "check": "any_match",
       "success": true,
       "budget_ok": true,
-      "tool_calls": 2,
+      "tool_calls": 5,
       "tools": [
-        "search_catalog",
-        "compare_prices"
+        "merchant_search_catalog",
+        "merchant_get_product_details",
+        "merchant_get_product_details",
+        "merchant_get_product_details",
+        "merchant_get_product_details"
       ],
       "suggested_ids": [
         26,
         34,
+        44,
+        28,
+        43,
+        26,
+        34,
+        44,
+        28,
+        43
+      ],
+      "ground_truth_cheapest": {
+        "id": 44,
+        "name": "EchoLab Go 19",
+        "price": 30.16
+      },
+      "notes": [],
+      "mode": "adk"
+    },
+    {
+      "id": "cheapest_headphones",
+      "query": "What is the cheapest headphones you have in stock?",
+      "check": "cheapest_first",
+      "success": true,
+      "budget_ok": true,
+      "tool_calls": 3,
+      "tools": [
+        "merchant_search_catalog",
+        "merchant_search_catalog",
+        "merchant_get_product_details"
+      ],
+      "suggested_ids": [
+        44,
+        34,
+        28,
         44
       ],
       "ground_truth_cheapest": {
@@ -78,31 +134,7 @@
         "price": 30.16
       },
       "notes": [],
-      "mode": "fallback"
-    },
-    {
-      "id": "cheapest_headphones",
-      "query": "What is the cheapest headphones you have in stock?",
-      "check": "cheapest_first",
-      "success": true,
-      "budget_ok": true,
-      "tool_calls": 2,
-      "tools": [
-        "search_catalog",
-        "compare_prices"
-      ],
-      "suggested_ids": [
-        44,
-        34,
-        28
-      ],
-      "ground_truth_cheapest": {
-        "id": 44,
-        "name": "EchoLab Go 19",
-        "price": 30.16
-      },
-      "notes": [],
-      "mode": "fallback"
+      "mode": "adk"
     },
     {
       "id": "keyboard_under_150",
@@ -110,15 +142,19 @@
       "check": "any_match",
       "success": true,
       "budget_ok": true,
-      "tool_calls": 2,
+      "tool_calls": 5,
       "tools": [
-        "search_catalog",
-        "compare_prices"
+        "merchant_search_catalog",
+        "merchant_get_product_details",
+        "merchant_get_product_details",
+        "merchant_get_product_details",
+        "merchant_get_product_details"
       ],
       "suggested_ids": [
         74,
         58,
-        67
+        67,
+        51
       ],
       "ground_truth_cheapest": {
         "id": 58,
@@ -126,7 +162,7 @@
         "price": 41.25
       },
       "notes": [],
-      "mode": "fallback"
+      "mode": "adk"
     },
     {
       "id": "keyboard_under_100",
@@ -134,15 +170,25 @@
       "check": "any_match",
       "success": true,
       "budget_ok": true,
-      "tool_calls": 2,
+      "tool_calls": 5,
       "tools": [
-        "search_catalog",
-        "compare_prices"
+        "merchant_search_catalog",
+        "merchant_get_product_details",
+        "merchant_get_product_details",
+        "merchant_get_product_details",
+        "merchant_compare_prices"
       ],
       "suggested_ids": [
         58,
         67,
-        57
+        57,
+        52,
+        73,
+        58,
+        67,
+        57,
+        52,
+        73
       ],
       "ground_truth_cheapest": {
         "id": 58,
@@ -150,7 +196,7 @@
         "price": 41.25
       },
       "notes": [],
-      "mode": "fallback"
+      "mode": "adk"
     },
     {
       "id": "lamp_under_50",
@@ -158,15 +204,17 @@
       "check": "any_match",
       "success": true,
       "budget_ok": true,
-      "tool_calls": 2,
+      "tool_calls": 4,
       "tools": [
-        "search_catalog",
-        "compare_prices"
+        "merchant_search_catalog",
+        "merchant_get_product_details",
+        "merchant_get_product_details",
+        "merchant_get_product_details"
       ],
       "suggested_ids": [
         83,
         85,
-        96
+        93
       ],
       "ground_truth_cheapest": {
         "id": 83,
@@ -174,7 +222,7 @@
         "price": 28.18
       },
       "notes": [],
-      "mode": "fallback"
+      "mode": "adk"
     },
     {
       "id": "lamp_under_100",
@@ -182,15 +230,26 @@
       "check": "any_match",
       "success": true,
       "budget_ok": true,
-      "tool_calls": 2,
+      "tool_calls": 6,
       "tools": [
-        "search_catalog",
-        "compare_prices"
+        "merchant_search_catalog",
+        "merchant_get_product_details",
+        "merchant_get_product_details",
+        "merchant_get_product_details",
+        "merchant_get_product_details",
+        "merchant_compare_prices"
       ],
       "suggested_ids": [
         83,
         89,
-        84
+        84,
+        80,
+        87,
+        83,
+        89,
+        84,
+        80,
+        87
       ],
       "ground_truth_cheapest": {
         "id": 83,
@@ -198,7 +257,7 @@
         "price": 28.18
       },
       "notes": [],
-      "mode": "fallback"
+      "mode": "adk"
     },
     {
       "id": "vacuum_under_300",
@@ -206,15 +265,22 @@
       "check": "any_match",
       "success": true,
       "budget_ok": true,
-      "tool_calls": 2,
+      "tool_calls": 6,
       "tools": [
-        "search_catalog",
-        "compare_prices"
+        "merchant_search_catalog",
+        "merchant_get_product_details",
+        "merchant_get_product_details",
+        "merchant_get_product_details",
+        "merchant_get_product_details",
+        "merchant_compare_prices"
       ],
       "suggested_ids": [
-        121,
         115,
-        110
+        110,
+        107,
+        121,
+        114,
+        112
       ],
       "ground_truth_cheapest": {
         "id": 101,
@@ -222,7 +288,7 @@
         "price": 102.83
       },
       "notes": [],
-      "mode": "fallback"
+      "mode": "adk"
     },
     {
       "id": "vacuum_under_200",
@@ -230,15 +296,19 @@
       "check": "any_match",
       "success": true,
       "budget_ok": true,
-      "tool_calls": 2,
+      "tool_calls": 5,
       "tools": [
-        "search_catalog",
-        "compare_prices"
+        "merchant_search_catalog",
+        "merchant_get_product_details",
+        "merchant_get_product_details",
+        "merchant_get_product_details",
+        "merchant_compare_prices"
       ],
       "suggested_ids": [
         110,
+        107,
         112,
-        107
+        101
       ],
       "ground_truth_cheapest": {
         "id": 101,
@@ -246,7 +316,7 @@
         "price": 102.83
       },
       "notes": [],
-      "mode": "fallback"
+      "mode": "adk"
     },
     {
       "id": "blender_under_80",
@@ -254,15 +324,21 @@
       "check": "any_match",
       "success": true,
       "budget_ok": true,
-      "tool_calls": 2,
+      "tool_calls": 6,
       "tools": [
-        "search_catalog",
-        "compare_prices"
+        "merchant_search_catalog",
+        "merchant_get_product_details",
+        "merchant_get_product_details",
+        "merchant_get_product_details",
+        "merchant_get_product_details",
+        "merchant_compare_prices"
       ],
       "suggested_ids": [
         143,
         134,
-        137
+        137,
+        126,
+        148
       ],
       "ground_truth_cheapest": {
         "id": 148,
@@ -270,7 +346,7 @@
         "price": 34.58
       },
       "notes": [],
-      "mode": "fallback"
+      "mode": "adk"
     },
     {
       "id": "blender_under_50",
@@ -278,9 +354,12 @@
       "check": "cheapest_first",
       "success": true,
       "budget_ok": true,
-      "tool_calls": 1,
+      "tool_calls": 4,
       "tools": [
-        "search_catalog"
+        "merchant_search_catalog",
+        "merchant_search_catalog",
+        "merchant_get_product_details",
+        "merchant_search_catalog"
       ],
       "suggested_ids": [
         148
@@ -291,7 +370,7 @@
         "price": 34.58
       },
       "notes": [],
-      "mode": "fallback"
+      "mode": "adk"
     },
     {
       "id": "monitor_under_250",
@@ -299,37 +378,26 @@
       "check": "any_match",
       "success": true,
       "budget_ok": true,
-      "tool_calls": 2,
+      "tool_calls": 5,
       "tools": [
-        "search_catalog",
-        "compare_prices"
+        "merchant_search_catalog",
+        "merchant_get_product_details",
+        "merchant_get_product_details",
+        "merchant_get_product_details",
+        "merchant_compare_prices"
       ],
       "suggested_ids": [
         163,
         166,
-        156
-      ],
-      "ground_truth_cheapest": {
-        "id": 174,
-        "name": "OmniView 32 24",
-        "price": 89.25
-      },
-      "notes": [],
-      "mode": "fallback"
-    },
-    {
-      "id": "monitor_under_150",
-      "query": "monitor up to 150 EUR",
-      "check": "any_match",
-      "success": true,
-      "budget_ok": true,
-      "tool_calls": 2,
-      "tools": [
-        "search_catalog",
-        "compare_prices"
-      ],
-      "suggested_ids": [
+        156,
         174,
+        165,
+        155,
+        163,
+        166,
+        156,
+        174,
+        165,
         155
       ],
       "ground_truth_cheapest": {
@@ -338,7 +406,42 @@
         "price": 89.25
       },
       "notes": [],
-      "mode": "fallback"
+      "mode": "adk"
+    },
+    {
+      "id": "monitor_under_150",
+      "query": "monitor up to 150 EUR",
+      "check": "any_match",
+      "success": true,
+      "budget_ok": true,
+      "tool_calls": 10,
+      "tools": [
+        "merchant_search_catalog",
+        "merchant_search_catalog",
+        "merchant_search_catalog",
+        "merchant_search_catalog",
+        "merchant_search_catalog",
+        "merchant_search_catalog",
+        "merchant_get_product_details",
+        "merchant_get_product_details",
+        "merchant_get_product_details",
+        "merchant_compare_prices"
+      ],
+      "suggested_ids": [
+        174,
+        155,
+        159,
+        174,
+        155,
+        159
+      ],
+      "ground_truth_cheapest": {
+        "id": 174,
+        "name": "OmniView 32 24",
+        "price": 89.25
+      },
+      "notes": [],
+      "mode": "adk"
     },
     {
       "id": "backpack_under_60",
@@ -346,15 +449,20 @@
       "check": "any_match",
       "success": true,
       "budget_ok": true,
-      "tool_calls": 2,
+      "tool_calls": 5,
       "tools": [
-        "search_catalog",
-        "compare_prices"
+        "merchant_search_catalog",
+        "merchant_get_product_details",
+        "merchant_get_product_details",
+        "merchant_get_product_details",
+        "merchant_compare_prices"
       ],
       "suggested_ids": [
         196,
         179,
-        178
+        178,
+        191,
+        180
       ],
       "ground_truth_cheapest": {
         "id": 179,
@@ -362,7 +470,7 @@
         "price": 26.58
       },
       "notes": [],
-      "mode": "fallback"
+      "mode": "adk"
     }
   ]
 }
