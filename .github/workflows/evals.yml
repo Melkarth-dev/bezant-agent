@@ -5,6 +5,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      agent_backend:
+        description: "Model backend for evals: auto (Gemini default) or litellm (Mistral)"
+        required: false
+        default: "auto"
 
 permissions:
   contents: write
@@ -12,6 +17,7 @@ permissions:
 jobs:
   eval:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,9 +27,15 @@ jobs:
         run: pip install -r requirements-dev.txt
       - name: Run tests
         run: python -m pytest tests -q
-      - name: Run eval scenarios (offline fallback orchestrator, no secrets needed)
+      - name: Run eval scenarios (real LLM when a key secret is set, else offline fallback)
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          SHOP_AGENT_BACKEND: ${{ inputs.agent_backend || 'auto' }}
+          SHOP_AGENT_MODEL: ${{ vars.SHOP_AGENT_MODEL || 'gemini-3.8-flash' }}
         run: python evals/run_evals.py --local
       - name: Publish eval results to the repo
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

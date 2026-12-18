@@ -1,15 +1,10 @@
 import os
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 from . import tools
 
-mcp = FastMCP(
-    "mock-merchant-tools",
-    host=os.environ.get("MCP_HOST", "0.0.0.0"),
-    port=int(os.environ.get("MCP_PORT", "8001")),
-    streamable_http_path=os.environ.get("MCP_PATH", "/mcp"),
-)
+mcp = MCPServer("mock-merchant-tools")
 
 
 @mcp.tool()
@@ -56,4 +51,9 @@ async def compare_prices(product_ids: list[int], budget: float | None = None) ->
 
 
 if __name__ == "__main__":
-    mcp.run(transport="streamable-http")
+    mcp.run(
+        transport="streamable-http",
+        host=os.environ.get("MCP_HOST", "0.0.0.0"),
+        port=int(os.environ.get("MCP_PORT", "8001")),
+        streamable_http_path=os.environ.get("MCP_PATH", "/mcp"),
+    )

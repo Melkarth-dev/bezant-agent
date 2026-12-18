@@ -30,10 +30,12 @@ services:
       MERCHANT_MCP_URL: http://mcp:8001/mcp
       TRACE_DB_PATH: /data/tool_calls.db
       ADK_DATABASE_URL: sqlite+aiosqlite:////data/sessions.db
-      # GOOGLE_API_KEY is injected from the environment / a secret manager; without it
+      # LLM keys are injected from the environment / a secret manager; without any key
       # the backend runs the deterministic fallback orchestrator (offline dev mode).
       GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
-      SHOP_AGENT_MODEL: ${SHOP_AGENT_MODEL:-gemini-2.0-flash}
+      MISTRAL_API_KEY: ${MISTRAL_API_KEY:-}
+      SHOP_AGENT_BACKEND: ${SHOP_AGENT_BACKEND:-auto}
+      SHOP_AGENT_MODEL: ${SHOP_AGENT_MODEL:-gemini-3.8-flash}
     ports:
       - "8002:8002"
     volumes:
@@ -48,7 +50,9 @@ services:
     environment:
       MERCHANT_MCP_URL: http://mcp:8001/mcp
       GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
-      SHOP_AGENT_MODEL: ${SHOP_AGENT_MODEL:-gemini-2.0-flash}
+      MISTRAL_API_KEY: ${MISTRAL_API_KEY:-}
+      SHOP_AGENT_BACKEND: ${SHOP_AGENT_BACKEND:-auto}
+      SHOP_AGENT_MODEL: ${SHOP_AGENT_MODEL:-gemini-3.8-flash}
     ports:
       - "8080:8080"
     depends_on:
